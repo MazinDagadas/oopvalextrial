@@ -3,7 +3,7 @@
 @section('content')
 <h1 class="mb-4 text-2xl font-semibold">{{ $user->exists ? 'Edit user' : 'Add user' }}</h1>
 <form method="POST" action="{{ $user->exists ? route('users.update', $user) : route('users.store') }}"
-      class="grid max-w-xl gap-4 rounded border border-stone-200 bg-white p-6">
+      class="grid max-w-xl gap-4 rounded-lg bg-white shadow-card p-6">
     @csrf
     @if ($user->exists) @method('PUT') @endif
 
@@ -30,7 +30,7 @@
         <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $user->exists ? $user->isActive() : true)) class="rounded border-stone-300">
         Account is active</label>
     <div class="flex gap-3">
-        <button class="rounded bg-teal-800 px-4 py-2 text-white hover:bg-teal-900">Save user</button>
+        <button class="rounded bg-primary px-4 py-2 text-white hover:bg-primary-dark">Save user</button>
         <a href="{{ route('users.index') }}" class="px-4 py-2 text-stone-600 underline">Cancel</a>
     </div>
 </form>

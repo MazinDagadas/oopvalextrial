@@ -4,7 +4,7 @@
 <div class="mb-4 flex items-center justify-between">
     <h1 class="text-2xl font-semibold">Equipment</h1>
     @can('create', App\Models\Equipment::class)
-        <a href="{{ route('equipment.create') }}" class="rounded bg-teal-800 px-4 py-2 text-white hover:bg-teal-900">Add equipment</a>
+        <a href="{{ route('equipment.create') }}" class="rounded bg-primary px-4 py-2 text-white hover:bg-primary-dark">Add equipment</a>
     @endcan
 </div>
 
@@ -22,18 +22,18 @@
         <option value="">Any condition</option>
         @foreach ($conditions as $c)<option value="{{ $c->value }}" @selected(request('condition') === $c->value)>{{ $c->label() }}</option>@endforeach
     </select>
-    <button class="rounded bg-stone-800 px-4 py-2 text-white">Filter</button>
+    <button class="rounded bg-ink px-4 py-2 text-white">Filter</button>
 </form>
 
-<div class="overflow-x-auto rounded border border-stone-200 bg-white">
+<div class="overflow-x-auto rounded-lg bg-white shadow-card">
 <table class="w-full text-left text-sm">
-    <thead class="bg-stone-100"><tr>
+    <thead class="bg-canvas text-ink"><tr>
         <th class="p-3">Asset tag</th><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Condition</th>
         <th class="p-3">Status</th><th class="p-3">Available</th><th class="p-3"></th>
     </tr></thead>
     <tbody>
     @forelse ($equipment as $item)
-        <tr class="border-t border-stone-200">
+        <tr class="border-t border-slate-100">
             <td class="p-3">{{ $item->asset_tag }}</td>
             <td class="p-3 font-medium">{{ $item->name }}</td>
             <td class="p-3">{{ $item->category->name }}</td>
@@ -41,7 +41,7 @@
             <td class="p-3">{{ $item->status->label() }}</td>
             <td class="p-3">{{ $item->quantity_available }} / {{ $item->quantity_total }}</td>
             <td class="flex gap-3 p-3">
-                @can('update', $item)<a class="text-teal-800 underline" href="{{ route('equipment.edit', $item) }}">Edit</a>@endcan
+                @can('update', $item)<a class="text-primary underline" href="{{ route('equipment.edit', $item) }}">Edit</a>@endcan
                 @can('delete', $item)
                     <form method="POST" action="{{ route('equipment.destroy', $item) }}" onsubmit="return confirm('Delete this equipment?')">@csrf @method('DELETE')
                         <button class="text-red-700 underline">Delete</button>

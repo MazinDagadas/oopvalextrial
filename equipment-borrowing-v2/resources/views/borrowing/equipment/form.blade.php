@@ -3,7 +3,7 @@
 @section('content')
 <h1 class="mb-4 text-2xl font-semibold">{{ $equipment->exists ? 'Edit equipment' : 'Add equipment' }}</h1>
 <form method="POST" action="{{ $equipment->exists ? route('equipment.update', $equipment) : route('equipment.store') }}"
-      class="grid max-w-2xl gap-4 rounded border border-stone-200 bg-white p-6">
+      class="grid max-w-2xl gap-4 rounded-lg bg-white shadow-card p-6">
     @csrf
     @if ($equipment->exists) @method('PUT') @endif
 
@@ -35,7 +35,7 @@
             </select></label>
     </div>
     <div class="flex gap-3">
-        <button class="rounded bg-teal-800 px-4 py-2 text-white hover:bg-teal-900">Save equipment</button>
+        <button class="rounded bg-primary px-4 py-2 text-white hover:bg-primary-dark">Save equipment</button>
         <a href="{{ route('equipment.index') }}" class="px-4 py-2 text-stone-600 underline">Cancel</a>
     </div>
 </form>

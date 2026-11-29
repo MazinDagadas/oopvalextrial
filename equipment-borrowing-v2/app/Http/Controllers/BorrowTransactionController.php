@@ -38,7 +38,18 @@ class BorrowTransactionController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('borrowing.borrowings.index', ['transactions' => $transactions, 'statuses' => BorrowStatus::cases()]);
+        $counts = BorrowTransaction::query()
+            ->when(! $user->canManageBorrowing(), fn ($q) => $q->where('borrower_id', $user->id))
+            ->toBase()
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('borrowing.borrowings.index', [
+            'transactions' => $transactions,
+            'statuses' => BorrowStatus::cases(),
+            'counts' => $counts,
+        ]);
     }
 
     public function create(Request $request, EligibilityRuleResolver $rules, BorrowingService $service, PenaltyService $penalties): View

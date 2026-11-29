@@ -13,12 +13,12 @@
 
 <form method="POST" action="{{ route('borrowings.store') }}" class="grid gap-4">
     @csrf
-    <div class="overflow-x-auto rounded border border-stone-200 bg-white">
+    <div class="overflow-x-auto rounded-lg bg-white shadow-card">
     <table class="w-full text-left text-sm">
-        <thead class="bg-stone-100"><tr><th class="p-3">Equipment</th><th class="p-3">Category</th><th class="p-3">Condition</th><th class="p-3">Available</th><th class="p-3">Quantity</th></tr></thead>
+        <thead class="bg-canvas text-ink"><tr><th class="p-3">Equipment</th><th class="p-3">Category</th><th class="p-3">Condition</th><th class="p-3">Available</th><th class="p-3">Quantity</th></tr></thead>
         <tbody>
         @forelse ($equipment as $item)
-            <tr class="border-t border-stone-200">
+            <tr class="border-t border-slate-100">
                 <td class="p-3 font-medium">{{ $item->name }} <span class="text-stone-500">({{ $item->asset_tag }})</span></td>
                 <td class="p-3">{{ $item->category->name }}</td>
                 <td class="p-3">{{ $item->condition->label() }}</td>
@@ -32,13 +32,13 @@
         </tbody>
     </table>
     </div>
-    <div class="grid max-w-xl gap-4 rounded border border-stone-200 bg-white p-4">
+    <div class="grid max-w-xl gap-4 rounded-lg bg-white shadow-card p-4">
         <label class="grid gap-1">Return by
             <input type="date" name="due_at" required min="{{ now()->toDateString() }}" max="{{ now()->addDays($rule->maxLoanDays())->toDateString() }}"
                 value="{{ old('due_at', now()->addDays($rule->maxLoanDays())->toDateString()) }}" class="rounded border-stone-300"></label>
         <label class="grid gap-1">Purpose
             <textarea name="purpose" rows="2" class="rounded border-stone-300">{{ old('purpose') }}</textarea></label>
-        <div><button class="rounded bg-teal-800 px-4 py-2 text-white hover:bg-teal-900">Submit request</button></div>
+        <div><button class="rounded bg-primary px-4 py-2 text-white hover:bg-primary-dark">Submit request</button></div>
     </div>
 </form>
 @endsection

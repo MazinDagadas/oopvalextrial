@@ -12,7 +12,15 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Roboto', 'Figtree', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                primary: { DEFAULT: '#0162e8', dark: '#0150c0' },
+                ink: '#031b4e',
+                canvas: '#eef1fb',
+            },
+            boxShadow: {
+                card: '0 4px 16px rgba(3, 27, 78, 0.08)',
             },
         },
     },

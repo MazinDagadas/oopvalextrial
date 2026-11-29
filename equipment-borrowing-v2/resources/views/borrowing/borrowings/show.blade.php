@@ -6,7 +6,7 @@
     @include('borrowing.partials.status-badge', ['status' => $transaction->status])
 </div>
 
-<dl class="mb-6 grid max-w-3xl gap-x-6 gap-y-2 rounded border border-stone-200 bg-white p-4 text-sm sm:grid-cols-2">
+<dl class="mb-6 grid max-w-3xl gap-x-6 gap-y-2 rounded-lg bg-white shadow-card p-4 text-sm sm:grid-cols-2">
     <div><dt class="text-stone-500">Borrower</dt><dd>{{ $transaction->borrower->name }}</dd></div>
     <div><dt class="text-stone-500">Due</dt><dd>{{ $transaction->due_at->format('M d, Y') }}</dd></div>
     <div><dt class="text-stone-500">Requested</dt><dd>{{ $transaction->created_at->format('M d, Y g:i A') }}</dd></div>
@@ -23,12 +23,12 @@
 
 <form method="POST" action="{{ route('borrowings.return', $transaction) }}">
     @csrf
-    <div class="mb-6 overflow-x-auto rounded border border-stone-200 bg-white">
+    <div class="mb-6 overflow-x-auto rounded-lg bg-white shadow-card">
     <table class="w-full text-left text-sm">
-        <thead class="bg-stone-100"><tr><th class="p-3">Equipment</th><th class="p-3">Qty</th><th class="p-3">{{ $canReturn ? 'Condition on return' : 'Returned as' }}</th></tr></thead>
+        <thead class="bg-canvas text-ink"><tr><th class="p-3">Equipment</th><th class="p-3">Qty</th><th class="p-3">{{ $canReturn ? 'Condition on return' : 'Returned as' }}</th></tr></thead>
         <tbody>
         @foreach ($transaction->items as $item)
-            <tr class="border-t border-stone-200">
+            <tr class="border-t border-slate-100">
                 <td class="p-3">{{ $item->equipment->name }}</td>
                 <td class="p-3">{{ $item->quantity }}</td>
                 <td class="p-3">
@@ -46,7 +46,7 @@
     </table>
     </div>
     @if ($canReturn)
-        <button class="mb-6 rounded bg-teal-800 px-4 py-2 text-white hover:bg-teal-900">Record return</button>
+        <button class="mb-6 rounded bg-primary px-4 py-2 text-white hover:bg-primary-dark">Record return</button>
     @endif
 </form>
 
@@ -63,7 +63,7 @@
     @can('issue', $transaction)
         @if ($transaction->status === App\Enums\BorrowStatus::Approved)
             <form method="POST" action="{{ route('borrowings.issue', $transaction) }}">@csrf
-                <button class="rounded bg-teal-800 px-4 py-2 text-white">Issue equipment</button></form>
+                <button class="rounded bg-primary px-4 py-2 text-white">Issue equipment</button></form>
         @endif
     @endcan
     @can('cancel', $transaction)
@@ -76,12 +76,12 @@
 
 @if ($transaction->penalties->isNotEmpty())
     <h2 class="mb-2 text-lg font-semibold">Penalties</h2>
-    <div class="overflow-x-auto rounded border border-stone-200 bg-white">
+    <div class="overflow-x-auto rounded-lg bg-white shadow-card">
     <table class="w-full text-left text-sm">
-        <thead class="bg-stone-100"><tr><th class="p-3">Type</th><th class="p-3">Reason</th><th class="p-3">Amount</th><th class="p-3">Paid</th></tr></thead>
+        <thead class="bg-canvas text-ink"><tr><th class="p-3">Type</th><th class="p-3">Reason</th><th class="p-3">Amount</th><th class="p-3">Paid</th></tr></thead>
         <tbody>
         @foreach ($transaction->penalties as $p)
-            <tr class="border-t border-stone-200">
+            <tr class="border-t border-slate-100">
                 <td class="p-3">{{ ucfirst($p->type) }}</td>
                 <td class="p-3">{{ $p->reason }}</td>
                 <td class="p-3">₱{{ number_format($p->amount, 2) }}</td>
@@ -91,7 +91,7 @@
                         Unpaid
                         @can('managePenalties', $transaction)
                             <form method="POST" action="{{ route('penalties.pay', $p) }}" class="ml-2 inline">@csrf
-                                <button class="text-teal-800 underline">Mark paid</button></form>
+                                <button class="text-primary underline">Mark paid</button></form>
                         @endcan
                     @endif
                 </td>
