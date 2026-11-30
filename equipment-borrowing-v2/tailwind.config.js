@@ -17,6 +17,7 @@ export default {
             colors: {
                 primary: { DEFAULT: '#0162e8', dark: '#0150c0' },
                 ink: '#031b4e',
+                navy: '#0B2A5B',
                 canvas: '#eef1fb',
             },
             boxShadow: {
